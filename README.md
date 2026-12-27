@@ -26,7 +26,8 @@ The workflows ask for the permissions they need themselves. Nothing else has to 
 1. Read the report under it. It lists the pack's own JavaScript, HTML and the websites it loads from. If you don't understand what a script does, don't publish it.
 2. Download the attached file, open it with **Template packs → Open a file**, and look at the overlays.
 3. Comment the `/publish …` line from the report. The long code is the file's fingerprint: if the creator swaps the file after your review, it isn't published.
-   Add ` replace` at the end to update a pack with the same name. Check that it comes from the same creator.
+   When a pack with the same name is listed, the report has a second line that puts the new one in its place. Check that it comes from the same creator.
+   Publish one pack at a time, and wait for the answer: GitHub drops a request when two others are waiting.
 
 **Remove a pack:** delete its file in `packs/`. The list updates by itself.
 
