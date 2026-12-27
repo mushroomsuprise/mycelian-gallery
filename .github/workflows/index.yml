@@ -1,0 +1,22 @@
+# Writes the list again after packs/ was changed by hand, for example when a pack was deleted.
+name: Rebuild the list
+on:
+  push:
+    branches: [main]
+    paths: ["packs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/gallery.py index
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packs previews index.json
+          git diff --cached --quiet || { git commit -m "Rebuild the list" && git push; }

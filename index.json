@@ -1,1 +1,86 @@
-{"format": "mycelian-gallery", "version": 1, "packs": []}
+{
+ "format": "mycelian-gallery",
+ "version": 1,
+ "packs": [
+  {
+   "id": "mushroom-forest",
+   "title": "Mushroom Forest",
+   "author": "Mycelian",
+   "description": "A cozy clearing with fireflies: starting, break and ending screens, with chat and alerts to match.",
+   "category": "Theme",
+   "sha256": "334bbf7a4d3c0f73ecba144cd57ad7b1f22fa18acbc6678a7c371167ab135a9e",
+   "size": 34752,
+   "templates": 3,
+   "scenes": 0,
+   "looks": 2,
+   "custom_code": false,
+   "min_app": "",
+   "picture": "webp",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "neon-arcade",
+   "title": "Neon Arcade",
+   "author": "Mycelian",
+   "description": "Glowing signs on a dark skyline: starting, break and ending screens, with chat and alerts to match.",
+   "category": "Theme",
+   "sha256": "1867c8104697862d64988fd7b642eac42edaa97cb3a3b0b6037a8b7cb471c243",
+   "size": 38215,
+   "templates": 3,
+   "scenes": 0,
+   "looks": 2,
+   "custom_code": false,
+   "min_app": "",
+   "picture": "webp",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "print-shop",
+   "title": "Print Shop",
+   "author": "Mycelian",
+   "description": "Bold black type on paper with one red accent: starting, break and ending screens, with chat and alerts to match.",
+   "category": "Theme",
+   "sha256": "e00579b145cb657cba521eea00a16c480ae4416b3c92806b595040df29d73733",
+   "size": 25572,
+   "templates": 3,
+   "scenes": 0,
+   "looks": 2,
+   "custom_code": false,
+   "min_app": "",
+   "picture": "webp",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "speedrun-layout",
+   "title": "Speedrun layout",
+   "author": "Mycelian",
+   "description": "One screen for the whole run: live splits, personal best, attempts and heart rate around your game. Turn on LiveSplit in Settings → LiveSplit, and Heart Rate if you wear a monitor. Put your game and camera behind it in OBS.",
+   "category": "Speedrun",
+   "sha256": "a7966fe957a424072afdd2042b50ac067503fc55a1ed389609b05d39bad41239",
+   "size": 21553,
+   "templates": 1,
+   "scenes": 0,
+   "looks": 0,
+   "custom_code": false,
+   "min_app": "",
+   "picture": "webp",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "subathon",
+   "title": "Subathon",
+   "author": "Mycelian",
+   "description": "A clock that grows with subs, bits and tips, a sub goal, the top gifters, and a wheel that spins for 5 or more gifted subs and adds the time it lands on. All in one scene. Start the clock in Source Controls.",
+   "category": "Subathon",
+   "sha256": "f350a719a8e8bfecd6ad83cef16b66a696dbb977405b3d63756736f9a33a598c",
+   "size": 32666,
+   "templates": 4,
+   "scenes": 1,
+   "looks": 0,
+   "custom_code": false,
+   "min_app": "",
+   "picture": "webp",
+   "added": "2026-12-27"
+  }
+ ]
+}

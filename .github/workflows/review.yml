@@ -1,0 +1,26 @@
+# Checks the pack in a new or edited submission and answers with a report. Can't change the repository.
+name: Check a submission
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+  issues: write
+concurrency: review-${{ github.event.issue.number }}
+jobs:
+  review:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.body, '### Pack file')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      REPLY_FILE: ${{ runner.temp }}/reply.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/gallery.py review
+        continue-on-error: true
+      - run: gh issue comment "$NUMBER" --body-file "$REPLY_FILE"

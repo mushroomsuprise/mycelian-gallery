@@ -1,6 +1,6 @@
 # Copyright (c) 2024-2026 Mycelian
 # SPDX-License-Identifier: MIT
-"""Checks submitted overlay packs and keeps the gallery's list. Python 3.9+, no other packages.
+"""Checks submitted template packs and keeps the gallery's list. Python 3.9+, no other packages.
 
     python tools/gallery.py check FILE        look at a pack on this computer
     python tools/gallery.py index             write index.json again from packs/
@@ -97,12 +97,12 @@ def inspect(data: bytes) -> dict:
     try:
         zf = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile as exc:
-        raise Problem("The attachment isn't an overlay pack.") from exc
+        raise Problem("The attachment isn't a template pack.") from exc
     with zf:
         members = members_of(zf)
         manifest = read_json(zf, members, "manifest.json")
         if not isinstance(manifest, dict) or manifest.get("format") != FORMAT or manifest.get("format_version") != PACK_VERSION:
-            raise Problem("The attachment isn't an overlay pack. Use Share → Send to the gallery in Mycelian to make one.")
+            raise Problem("The attachment isn't a template pack. Use Share → Send to the gallery in Mycelian to make one.")
         unknown = [n for n in members if not KNOWN.fullmatch(n) or ("/assets/" in n and Path(n).suffix.lower() not in ASSETS)]
         if unknown:
             raise Problem("These files don't belong in a pack: " + ", ".join(repr(n[:80]) for n in unknown[:10]) + ".")

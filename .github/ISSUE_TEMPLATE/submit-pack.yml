@@ -1,0 +1,44 @@
+name: Submit a template pack
+description: Share a pack you made in Mycelian
+title: "Pack: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In Mycelian, open **Template packs → Share** and click **Send to the gallery**. It saves a `.zip` file and opens this form.
+  - type: input
+    id: pack_title
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: Your name or nickname
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Pack file
+      description: Drag the `.zip` file Mycelian saved into this box and wait until the upload is done.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send it
+      options:
+        - label: I made this pack, or I may share everything in it (pictures, sounds, fonts).
+          required: true
+        - label: Anyone may use and change it for free, also on streams that earn money.
+          required: true
+        - label: There is nothing private in it, such as names, addresses or keys.
+          required: true
