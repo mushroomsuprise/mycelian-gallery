@@ -18,7 +18,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       NUMBER: ${{ github.event.issue.number }}
-      REPLY_FILE: ${{ runner.temp }}/reply.md
+      REPLY_FILE: /tmp/reply.md  # "runner" is not known at this level
     steps:
       - uses: actions/checkout@v4
       - id: add
